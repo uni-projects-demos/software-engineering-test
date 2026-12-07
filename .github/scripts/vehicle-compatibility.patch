@@ -1,0 +1,127 @@
+diff --git a/src/test/java/GenericTestRunner.java b/src/test/java/GenericTestRunner.java
+index a77c465..11bbfc1 100644
+--- a/src/test/java/GenericTestRunner.java
++++ b/src/test/java/GenericTestRunner.java
+@@ -1,17 +1,12 @@
+-import WoF.model.Session;
+ import io.cucumber.junit.Cucumber;
+ import io.cucumber.junit.CucumberOptions;
+-import org.junit.AfterClass;
+-import org.junit.BeforeClass;
+ import org.junit.runner.RunWith;
+-import java.io.FileNotFoundException;
+-import java.sql.SQLException;
+ 
+ @RunWith(Cucumber.class)
+ @CucumberOptions(features = "features",
+         plugin = { "pretty",
+-                "html: target/site/cucumber-pretty",
+-                "json: target/cucumber.json"},
++                "html:target/site/cucumber-pretty/index.html",
++                "json:target/cucumber.json"},
+         snippets = CucumberOptions.SnippetType.CAMELCASE,
+         glue = "steps")
+ 
+@@ -19,26 +14,4 @@ import java.sql.SQLException;
+  * Cucumber test runner
+  */
+ public class GenericTestRunner {
+-
+-    /**
+-     * Resets the database and inserts test dummy data
+-     * @throws SQLException if any error occurred regarding the database
+-     * @throws FileNotFoundException if any error occurred regarding file reading
+-     */
+-    @BeforeClass
+-    public static void connectToDatabase() throws SQLException, FileNotFoundException {
+-        final Session wof = Session.getWoF();
+-        wof.startSession();
+-        wof.resetDatabase();
+-    }
+-
+-    /**
+-     * Closes the database connection
+-     * @throws SQLException if any error occurred regarding the database
+-     */
+-    @AfterClass
+-    public static void disconnectFromDatabase() throws SQLException {
+-        final Session wof = Session.getWoF();
+-        wof.closeSession();
+-    }
+-}
+\ No newline at end of file
++}
+diff --git a/src/test/java/WoF/service/DatabaseTest.java b/src/test/java/WoF/service/DatabaseTest.java
+index f27d2aa..1d9d5b0 100644
+--- a/src/test/java/WoF/service/DatabaseTest.java
++++ b/src/test/java/WoF/service/DatabaseTest.java
+@@ -217,7 +217,7 @@ public class DatabaseTest {
+     public void getVehicleInfo() throws SQLException {
+         assertNull(wof.getDatabase().getVehicleInfo("XYZ890"));
+         wof.setVehicle(new VehicleMA(new LinkedList<>(Arrays.asList("ABC123", "FORD", "MODEL T",
+-                Timestamp.valueOf(LocalDate.parse("1970-01-01").atTime(1, 0)),
++                new Timestamp(0L),
+                 "MICHIGAN", "USA", "MA", "OTHER"))));
+         vehicleIsInDatabase();
+     }
+diff --git a/src/test/java/steps/VehicleTestSteps.java b/src/test/java/steps/VehicleTestSteps.java
+index e1369f0..363c4f1 100644
+--- a/src/test/java/steps/VehicleTestSteps.java
++++ b/src/test/java/steps/VehicleTestSteps.java
+@@ -1,13 +1,9 @@
+ package steps;
+ 
+ import WoF.controller.cli.VehicleCLITest;
+-import io.cucumber.java.After;
+-import io.cucumber.java.Before;
+ import io.cucumber.java.en.Then;
+ import io.cucumber.java.en.Given;
+ import io.cucumber.java.en.When;
+-import java.io.FileNotFoundException;
+-import java.sql.SQLException;
+ 
+ /**
+  * Acceptance testing for WoF app vehicle registration
+@@ -17,16 +13,6 @@ public class VehicleTestSteps {
+ 
+     private final VehicleCLITest vehicleTest = new VehicleCLITest();
+ 
+-    @Before
+-    public void setUp() throws SQLException, FileNotFoundException {
+-        vehicleTest.setUp();
+-    }
+-
+-    @After
+-    public void tearDown() throws SQLException {
+-        vehicleTest.tearDown();
+-    }
+-
+     /**
+      * Checks that a message is displayed on the screen
+      * @param message the message being checked
+diff --git a/pom.xml b/pom.xml
+--- a/pom.xml
++++ b/pom.xml
+@@ -101,19 +101,19 @@
+         <dependency>
+             <groupId>io.cucumber</groupId>
+             <artifactId>cucumber-core</artifactId>
+-            <version>7.0.0</version>
++            <version>7.3.4</version>
+             <scope>test</scope>
+         </dependency>
+         <dependency>
+             <groupId>io.cucumber</groupId>
+             <artifactId>cucumber-junit</artifactId>
+-            <version>7.0.0</version>
++            <version>7.3.4</version>
+             <scope>test</scope>
+         </dependency>
+         <dependency>
+             <groupId>io.cucumber</groupId>
+             <artifactId>cucumber-java</artifactId>
+-            <version>7.0.0</version>
++            <version>7.3.4</version>
+             <scope>test</scope>
+         </dependency>
+         <dependency>

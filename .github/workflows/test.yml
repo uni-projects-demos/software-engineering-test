@@ -1,0 +1,82 @@
+name: test
+
+on:
+  workflow_call:
+    inputs:
+      matrix:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (${{ matrix.course }})
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(inputs.matrix) }}
+
+    env:
+      TZ: UTC
+      CUCUMBER_PUBLISH_ENABLED: 'false'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Config
+        env:
+          SOURCE_REPO: ${{ secrets[matrix.repository_secret] }}
+          REPO_TOKEN: ${{ secrets.REPO_TOKEN }}
+        run: |
+          if [[ ! "$SOURCE_REPO" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] || [ -z "$REPO_TOKEN" ]; then
+            echo 'Configure the source repository and a read-only token.' >&2
+            exit 1
+          fi
+
+      - name: Src
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ secrets[matrix.repository_secret] }}
+          token: ${{ secrets.REPO_TOKEN }}
+          ref: ${{ vars[matrix.ref_variable] }}
+          path: project
+          persist-credentials: false
+
+      - name: Setup PrettyReports
+        if: ${{ matrix.acceptance }}
+        id: pretty-java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Other
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '16.0.2+7'
+          cache: maven
+          cache-dependency-path: project/pom.xml
+
+      - name: Test
+        working-directory: project
+        env:
+          ACCEPTANCE: ${{ matrix.acceptance }}
+          PRETTY_JAVA_HOME: ${{ steps.pretty-java.outputs.path }}
+        run: bash "$GITHUB_WORKSPACE/.github/scripts/test.sh" "$GITHUB_WORKSPACE/_report" "$ACCEPTANCE"
+
+      - name: Upload
+        if: ${{ always() && !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: report-${{ matrix.id }}
+          path: _report/
+          if-no-files-found: warn
+          retention-days: 7

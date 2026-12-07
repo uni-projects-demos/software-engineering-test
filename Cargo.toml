@@ -1,0 +1,111 @@
+[package]
+name = "software-engineering-test"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.100"
+authors = ["Adam Ross"]
+repository = "https://github.com/uni-projects-demos/software-engineering-test"
+homepage = "https://uni-projects-demos.github.io/software-engineering-test/"
+readme = "README.md"
+keywords = [
+    "behaviour-driven-development",
+    "behavior-driven-development",
+    "acceptance-testing",
+    "test",
+    "tests",
+    "testing",
+    "test-report",
+    "test-reports",
+    "report",
+    "reports",
+    "unit-test",
+    "unit-tests",
+    "automated-testing",
+    "cucumber",
+    "gherkin",
+    "junit",
+    "mockito",
+    "typescript",
+    "scss",
+    "github-actions",
+    "gradle",
+    "java",
+    "requirements-elicitation",
+    "software-engineering",
+    "test-driven-development",
+    "web-app",
+    "web-application",
+    "website",
+    "site",
+    "web-ui",
+    "website-ui",
+    "ui",
+    "web-user-interface",
+    "website-user-interface",
+    "user-interface",
+    "test-automation",
+    "workflow-automation",
+    "software-quality",
+    "university-of-canterbury",
+    "canterbury",
+    "christchurch",
+    "seng",
+    "seng201",
+    "seng301",
+    "new-zealand",
+    "nz",
+    "bdd",
+    "tdd",
+    "code-quality",
+    "software-quality",
+    "software-testing",
+    "javafx",
+    "gui",
+    "cli",
+    "graphical-user-interface",
+    "command-line-interface",
+    "java-fx",
+    "user-story",
+    "airport",
+    "parking",
+    "airport-parking",
+    "christchurch-airport-parking",
+    "christchurch-international-airport-parking",
+    "vehicle",
+    "registration",
+    "register",
+    "vehicle-registration",
+    "vehicle-register",
+    "warrant-of-fitness",
+    "wof",
+    "nzta",
+    "new-zealand-transport-authority",
+    "vehicle-management",
+    "university",
+    "university-project",
+    "project",
+    "projects",
+    "education",
+    "undergraduate",
+    "database",
+    "local-database",
+    "sql",
+    "sqlite",
+    "mysql",
+    "multilingual",
+    "i18n"
+]
+description = "University of Canterbury SENG201 and SENG301 Software Engineering acceptance-test reports: BDD Vehicle Registration and Airport Parking JavaFX GUI and CLI apps."
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+regex = "1"
+roxmltree = "0.21"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+url = "2"
+walkdir = "2"
+
+[lints.rust]
+unsafe_code = "forbid"

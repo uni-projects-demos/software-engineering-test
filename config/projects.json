@@ -1,0 +1,22 @@
+[
+  {
+    "id": "airport-parking",
+    "course": "SENG201",
+    "name": "Airport Parking",
+    "frameworks": ["JUnit"],
+    "acceptance": false,
+    "repository_secret": "REPO_AIRPORT_NAME",
+    "ref_variable": "REPO_AIRPORT_REF",
+    "demo_variable": "AIRPORT_DEMO_URL"
+  },
+  {
+    "id": "vehicle-registration",
+    "course": "SENG301",
+    "name": "Vehicle Registration",
+    "frameworks": ["JUnit", "Mockito", "Cucumber", "Gherkin"],
+    "acceptance": true,
+    "repository_secret": "REPO_VEHICLE_NAME",
+    "ref_variable": "REPO_VEHICLE_REF",
+    "demo_variable": "VEHICLE_DEMO_URL"
+  }
+]
