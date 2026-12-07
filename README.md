@@ -1,0 +1,425 @@
+# Software Engineering BDD JavaFX Demo
+
+BDD acceptance-test scenario results for vehicle registration and airport parking JavaFX and CLI apps.
+
+Test results are generated from a workflow run on multiple University of Canterbury SENG Java projects.
+
+> Note: courses/projects are completed before ChatGPT and other Gen-AI models have been publicly available.
+
+## Test Results
+
+#### Airport Parking
+
+| Test Status | Count |
+|---|---:|
+| Passed | 125 |
+| Failed | 0 |
+| Skipped | 0 |
+
+<details>
+<summary>JUnit test report</summary>
+
+```java
+[PASSED] airport.model.ParkingSystemTest.addLot
+[PASSED] airport.model.ParkingSystemTest.vehicleFor
+[PASSED] airport.model.ParkingSystemTest.getParkingLot
+[PASSED] airport.model.ParkingSystemTest.parkOptions
+[PASSED] airport.model.VehicleTest.setArrival
+[PASSED] airport.model.VehicleTest.getDeparture
+[PASSED] airport.model.VehicleTest.identityCrisis
+[PASSED] airport.model.VehicleTest.regNo
+[PASSED] airport.model.VehicleTest.getArrival
+[PASSED] airport.model.VehicleTest.setDeparture
+[PASSED] airport.model.VehicleTest.getParkingLot
+[PASSED] airport.model.VehicleTest.setParkingLot
+[PASSED] airport.model.VehicleTest.setOwner
+[PASSED] airport.model.VehicleTest.getOwner
+[PASSED] airport.model.parking.CraddocksIndoorParkingLotTest.computeChargeForOneDayOneMin
+[PASSED] airport.model.parking.CraddocksIndoorParkingLotTest.computeChargeForOneMin
+[PASSED] airport.model.parking.CraddocksIndoorParkingLotTest.computeChargeForTwentyThreeHoursOneMin
+[PASSED] airport.model.parking.CraddocksIndoorParkingLotTest.computeChargeForTwoDaysZeroMin
+[PASSED] airport.model.parking.CraddocksIndoorParkingLotTest.computeChargeForTwoDaysSixteenHoursOneMin
+[PASSED] airport.model.parking.CraddocksIndoorParkingLotTest.computeChargeForEightDaysZeroMin
+[PASSED] airport.model.parking.CraddocksIndoorParkingLotTest.computeChargeForTwentyFiveDaysThirteenHoursOneMin
+[PASSED] airport.model.parking.CraddocksIndoorParkingLotTest.computeChargeForThreeDaysZeroMin
+[PASSED] airport.model.parking.CraddocksIndoorParkingLotTest.computeChargeForTwoDaysOneMin
+[PASSED] airport.model.parking.CraddocksIndoorParkingLotTest.computeChargeForZeroTime
+[PASSED] airport.model.parking.CraddocksIndoorParkingLotTest.computeChargeForFiveDaysTwentyThreeHoursOneMin
+[PASSED] airport.model.parking.CraddocksIndoorParkingLotTest.computeChargeForOneDaySevenHoursZeroMin
+[PASSED] airport.model.parking.CraddocksIndoorParkingLotTest.computeChargeForOneDayZeroMin
+[PASSED] airport.model.parking.CraddocksIndoorParkingLotTest.computeChargeForThreeDaysOneMin
+[PASSED] airport.model.parking.CraddocksOutdoorParkingLotTest.computeChargeForOneDayOneMin
+[PASSED] airport.model.parking.CraddocksOutdoorParkingLotTest.computeChargeForOneMin
+[PASSED] airport.model.parking.CraddocksOutdoorParkingLotTest.computeChargeForTwentyThreeHoursOneMin
+[PASSED] airport.model.parking.CraddocksOutdoorParkingLotTest.computeChargeForTwoDaysZeroMin
+[PASSED] airport.model.parking.CraddocksOutdoorParkingLotTest.computeChargeForTwoDaysSixteenHoursOneMin
+[PASSED] airport.model.parking.CraddocksOutdoorParkingLotTest.computeChargeForEightDaysZeroMin
+[PASSED] airport.model.parking.CraddocksOutdoorParkingLotTest.computeChargeForTwentyFiveDaysThirteenHoursOneMin
+[PASSED] airport.model.parking.CraddocksOutdoorParkingLotTest.computeChargeForThreeDaysZeroMin
+[PASSED] airport.model.parking.CraddocksOutdoorParkingLotTest.computeChargeForTwoDaysOneMin
+[PASSED] airport.model.parking.CraddocksOutdoorParkingLotTest.computeChargeForZeroTime
+[PASSED] airport.model.parking.CraddocksOutdoorParkingLotTest.computeChargeForFiveDaysTwentyThreeHoursOneMin
+[PASSED] airport.model.parking.CraddocksOutdoorParkingLotTest.computeChargeForOneDaySevenHoursZeroMin
+[PASSED] airport.model.parking.CraddocksOutdoorParkingLotTest.computeChargeForOneDayZeroMin
+[PASSED] airport.model.parking.CraddocksOutdoorParkingLotTest.computeChargeForThreeDaysOneMin
+[PASSED] airport.model.parking.EconoParkParkingLotTest.computeChargeForOneDayOneMin
+[PASSED] airport.model.parking.EconoParkParkingLotTest.computeChargeForTwentyThreeHoursOneMin
+[PASSED] airport.model.parking.EconoParkParkingLotTest.computeChargeForThirteenDaysOneHourZeroMin
+[PASSED] airport.model.parking.EconoParkParkingLotTest.computeChargeForOneDayTwentyThreeHoursOneMin
+[PASSED] airport.model.parking.EconoParkParkingLotTest.computeChargeForOneDayOneHourZeroMin
+[PASSED] airport.model.parking.EconoParkParkingLotTest.computeChargeForFourDaysZeroMin
+[PASSED] airport.model.parking.EconoParkParkingLotTest.computeChargeForOneDayTwoHoursZeroMin
+[PASSED] airport.model.parking.EconoParkParkingLotTest.computeChargeForOneDayTwoHoursOneMin
+[PASSED] airport.model.parking.EconoParkParkingLotTest.computeChargeForTwoHoursOneMinute
+[PASSED] airport.model.parking.EconoParkParkingLotTest.computeChargeForTwentyThreeHoursZeroMin
+[PASSED] airport.model.parking.EconoParkParkingLotTest.computeChargeForOneDayTwentyThreeHoursZeroMin
+[PASSED] airport.model.parking.EconoParkParkingLotTest.computeChargeForZeroTime
+[PASSED] airport.model.parking.EconoParkParkingLotTest.computeChargeForOneDayOneHourOneMin
+[PASSED] airport.model.parking.EconoParkParkingLotTest.computeChargeForThirtyDaysTwentyThreeHoursOneMin
+[PASSED] airport.model.parking.EconoParkParkingLotTest.computeChargeForNineDaysZeroMin
+[PASSED] airport.model.parking.EconoParkParkingLotTest.computeChargeForOneDayZeroMin
+[PASSED] airport.model.parking.EconoParkParkingLotTest.computeChargeForTwentyOneDaysTwoHoursOneMin
+[PASSED] airport.model.parking.EconoParkParkingLotTest.computeChargeForOneHourZeroMin
+[PASSED] airport.model.parking.ExpressParkingLotTest.computeChargeForOneMin
+[PASSED] airport.model.parking.ExpressParkingLotTest.computeChargeForOneHourOneMin
+[PASSED] airport.model.parking.ExpressParkingLotTest.computeChargeForTwentyThreeHoursOneMin
+[PASSED] airport.model.parking.ExpressParkingLotTest.computeChargeForSixteenMin
+[PASSED] airport.model.parking.ExpressParkingLotTest.computeChargeForTwoHoursOneMin
+[PASSED] airport.model.parking.ExpressParkingLotTest.computeChargeForTwentyThreeDaysTwoHoursOneMin
+[PASSED] airport.model.parking.ExpressParkingLotTest.computeChargeForTwoDaysOneHourZeroMin
+[PASSED] airport.model.parking.ExpressParkingLotTest.computeChargeForSixDaysTwentyThreeHoursOneMin
+[PASSED] airport.model.parking.ExpressParkingLotTest.computeChargeForFiveDaysTwentyThreeHoursZeroMin
+[PASSED] airport.model.parking.ExpressParkingLotTest.computeChargeForFifteenMin
+[PASSED] airport.model.parking.ExpressParkingLotTest.computeChargeForOneDayZeroHoursZeroMin
+[PASSED] airport.model.parking.ExpressParkingLotTest.computeChargeForTwoHoursZeroMin
+[PASSED] airport.model.parking.ExpressParkingLotTest.computeChargeForOneDayZeroHoursOneMin
+[PASSED] airport.model.parking.ExpressParkingLotTest.computeChargeForFortyOneMin
+[PASSED] airport.model.parking.ExpressParkingLotTest.computeChargeForThreeHoursOneMin
+[PASSED] airport.model.parking.ExpressParkingLotTest.computeChargeForThreeHoursZeroMin
+[PASSED] airport.model.parking.ExpressParkingLotTest.computeChargeForFourDaysOneHourOneMin
+[PASSED] airport.model.parking.ExpressParkingLotTest.computeChargeForFourHoursZeroMin
+[PASSED] airport.model.parking.ExpressParkingLotTest.computeChargeForFourDaysTwoHoursOneMin
+[PASSED] airport.model.parking.ExpressParkingLotTest.computeChargeForFourDaysTwoHoursZeroMin
+[PASSED] airport.model.parking.ExpressParkingLotTest.computeChargeForFortyMin
+[PASSED] airport.model.parking.ExpressParkingLotTest.computeChargeForFourDaysThreeHoursZeroMin
+[PASSED] airport.model.parking.ExpressParkingLotTest.computeChargeForZeroTime
+[PASSED] airport.model.parking.ExpressParkingLotTest.computeChargeForFourDaysThreeHoursOneMin
+[PASSED] airport.model.parking.ExpressParkingLotTest.computeChargeForOneHourZeroMin
+[PASSED] airport.model.parking.LongStayParkingLotTest.computeChargeForOneDayOneMin
+[PASSED] airport.model.parking.LongStayParkingLotTest.computeChargeForOneHourOneMin
+[PASSED] airport.model.parking.LongStayParkingLotTest.computeChargeForTwentyThreeHoursOneMin
+[PASSED] airport.model.parking.LongStayParkingLotTest.computeChargeForTwoHoursOneMin
+[PASSED] airport.model.parking.LongStayParkingLotTest.computeChargeForSevenDaysZeroHoursOneMin
+[PASSED] airport.model.parking.LongStayParkingLotTest.computeChargeForSevenDaysOneHourZeroMin
+[PASSED] airport.model.parking.LongStayParkingLotTest.computeChargeForSixDaysTwentyThreeHoursOneMin
+[PASSED] airport.model.parking.LongStayParkingLotTest.computeChargeForOneDayOneHourZeroMin
+[PASSED] airport.model.parking.LongStayParkingLotTest.computeChargeForFourteenDaysThreeHoursZeroMin
+[PASSED] airport.model.parking.LongStayParkingLotTest.computeChargeForTwoHoursZeroMin
+[PASSED] airport.model.parking.LongStayParkingLotTest.computeChargeForThreeHoursOneMin
+[PASSED] airport.model.parking.LongStayParkingLotTest.computeChargeForFourDaysTwoHoursOneMin
+[PASSED] airport.model.parking.LongStayParkingLotTest.computeChargeForZeroTime
+[PASSED] airport.model.parking.LongStayParkingLotTest.computeChargeForSevenDaysZeroHoursZeroMin
+[PASSED] airport.model.parking.LongStayParkingLotTest.computeChargeForThreeDaysOneHourOneMin
+[PASSED] airport.model.parking.LongStayParkingLotTest.computeChargeForOneDayZeroMin
+[PASSED] airport.model.parking.LongStayParkingLotTest.computeChargeForFiveDaysThreeHoursOneMin
+[PASSED] airport.model.parking.ParkingLotTest.occupancy
+[PASSED] airport.model.parking.ParkingLotTest.occupants
+[PASSED] airport.model.parking.ParkingLotTest.capacity
+[PASSED] airport.model.parking.ParkingLotTest.getDuration
+[PASSED] airport.model.parking.ParkingLotTest.admit
+[PASSED] airport.model.parking.ParkingLotTest.release
+[PASSED] airport.model.parking.ParkingLotTest.availability
+[PASSED] airport.model.parking.ShortStayParkingLotTest.computeChargeForTwentyNineDaysTwentyThreeHoursOneMin
+[PASSED] airport.model.parking.ShortStayParkingLotTest.computeChargeForOneDayOneMin
+[PASSED] airport.model.parking.ShortStayParkingLotTest.computeChargeForOneHourOneMin
+[PASSED] airport.model.parking.ShortStayParkingLotTest.computeChargeForTwentyThreeHoursOneMin
+[PASSED] airport.model.parking.ShortStayParkingLotTest.computeChargeForTwoHoursOneMin
+[PASSED] airport.model.parking.ShortStayParkingLotTest.computeChargeForTwentyOneDaysThreeHoursZeroMin
+[PASSED] airport.model.parking.ShortStayParkingLotTest.computeChargeForTwentyFourDaysThreeHoursOneMin
+[PASSED] airport.model.parking.ShortStayParkingLotTest.computeChargeForOneDayOneHourZeroMin
+[PASSED] airport.model.parking.ShortStayParkingLotTest.computeChargeForTwoHoursZeroMin
+[PASSED] airport.model.parking.ShortStayParkingLotTest.computeChargeForThreeHoursOneMin
+[PASSED] airport.model.parking.ShortStayParkingLotTest.computeChargeForElevenDaysTwoHoursZeroMin
+[PASSED] airport.model.parking.ShortStayParkingLotTest.computeChargeForTwentyDaysTwoHoursOneMin
+[PASSED] airport.model.parking.ShortStayParkingLotTest.computeChargeForZeroTime
+[PASSED] airport.model.parking.ShortStayParkingLotTest.computeChargeForTwentyNineDaysTwentyThreeHoursZeroMin
+[PASSED] airport.model.parking.ShortStayParkingLotTest.computeChargeForThreeDaysOneHourOneMin
+[PASSED] airport.model.parking.ShortStayParkingLotTest.computeChargeForOneDayZeroMin
+```
+
+</details>
+
+#### Vehicle Registration
+
+| Scenario Status | Count |
+|---|---:|
+| Passed | 35 |
+| Failed | 0 |
+| Skipped | 0 |
+
+<details>
+<summary>Cucumber/Gherkin scenario report</summary>
+
+```gherkin
+Feature: Vehicle Owner Account Management
+
+  Scenario: [PASS] Successfully register a new vehicle owner (email) to a WoF app account
+    Given I am connected to the WoF app database
+    And I am not yet registered to the WoF app - the email "joe@bloggs.com" is not registered to any existing account
+    When I register a WoF app account given forename "Joe", surname "Bloggs", email "joe@bloggs.com" and password "pw"
+    Then the owner must be in the database
+    And a message "joe@bloggs.com successfully registered to the WoF app" must be displayed on the screen
+
+  Scenario: [PASS] Unsuccessfully register an existing vehicle owner (email) to a WoF app account
+    Given I am connected to the WoF app database
+    And the email "one@test.com" is registered to an existing account
+    When I register a WoF app account given forename "Wrong", surname "Owner", email "one@test.com" and password "two"
+    Then the owner with forename "WRONG", surname "OWNER" and password "two" must not be in the database with email "one@test.com"
+    And the owner with forename "TEST", surname "DUMMY", and password "one" must be in the database with email "one@test.com"
+    And a message "one@test.com is already registered to an account" must be displayed on the screen
+
+  Scenario: [PASS] Unsuccessfully register a new vehicle owner with an empty forename field to a WoF app account
+    Given I am connected to the WoF app database
+    And I am not yet registered to the WoF app - the email "zero@test.com" is not registered to any existing account
+    When I register a WoF app account given forename "", surname "Dummy", email "zero@test.com" and password "zero"
+    Then the owner with email "zero@test.com" must not be in the database
+
+  Scenario: [PASS] Unsuccessfully register a new vehicle owner with an empty surname field to a WoF app account
+    Given I am connected to the WoF app database
+    And I am not yet registered to the WoF app - the email "zero@test.com" is not registered to any existing account
+    When I register a WoF app account given forename "Test", surname "", email "zero@test.com" and password "zero"
+    Then the owner with email "zero@test.com" must not be in the database
+
+  Scenario: [PASS] Unsuccessfully register a new vehicle owner with an empty email field to a WoF app account
+    Given I am connected to the WoF app database
+    And I am not yet registered to the WoF app - the email "" is not registered to any existing account
+    When I register a WoF app account given forename "Test", surname "Dummy", email "" and password "zero"
+    Then the owner with email "zero@test.com" must not be in the database
+
+  Scenario: [PASS] Unsuccessfully register a new vehicle owner with an empty password field to a WoF app account
+    Given I am connected to the WoF app database
+    And I am not yet registered to the WoF app - the email "zero@test.com" is not registered to any existing account
+    When I register a WoF app account given forename "Test", surname "Dummy", email "zero@test.com" and password ""
+    Then the owner with email "zero@test.com" must not be in the database
+
+  Scenario: [PASS] A registered vehicle owner can login to their account
+    Given I am connected to the WoF app database
+    And the email "one@test.com" is registered to an existing account
+    When I login with email "one@test.com" and password "one"
+    Then I must be logged in to my account
+
+  Scenario: [PASS] A vehicle owner who is not registered cannot login
+    Given I am connected to the WoF app database
+    And I am not yet registered to the WoF app - the email "three@test.com" is not registered to any existing account
+    When I login with email "three@test.com" and password "three"
+    Then I must not be logged in to my account
+
+  Scenario: [PASS] A registered vehicle owner can view their account information
+    Given I am connected to the WoF app database
+    And the email "one@test.com" is registered to an existing account
+    When I login with email "one@test.com" and password "one"
+    And I view my account information
+    Then a message containing "TEST", "DUMMY" and null for all other fields must be displayed on the screen
+
+  Scenario: [PASS] A registered vehicle owner can not update/edit their email information
+    Given I am connected to the WoF app database
+    And the email "one@test.com" is registered to an existing account
+    When I login with email "one@test.com" and password "one"
+    And the vehicle owner account "email" field is currently "one@test.com"
+    And I update the vehicle owner account "email" field to "different@test.com"
+    Then the vehicle owner account "email" field is currently "one@test.com"
+
+  Scenario: [PASS] A registered vehicle owner can update/edit their address information
+    Given I am connected to the WoF app database
+    And the email "one@test.com" is registered to an existing account
+    When I login with email "one@test.com" and password "one"
+    And the vehicle owner account "address_one" field is currently "empty/null"
+    And the vehicle owner account "address_two" field is currently "empty/null"
+    And I update the vehicle owner account "address-one" field to "NEW"
+    And I update the vehicle owner account "address-two" field to "HOME"
+    Then the vehicle owner account "address_one" field is currently "NEW"
+    And the vehicle owner account "address_two" field is currently "HOME"
+
+  Scenario: [PASS] A registered vehicle owner can update/edit their phone information
+    Given I am connected to the WoF app database
+    And the email "one@test.com" is registered to an existing account
+    When I login with email "one@test.com" and password "one"
+    And the vehicle owner account "phone" field is currently "empty/null"
+    And I update the vehicle owner account "phone" field to "012345678"
+    Then the vehicle owner account "phone" field is currently "012345678"
+
+  Scenario: [PASS] A registered vehicle owner can update/edit their password information
+    Given I am connected to the WoF app database
+    And the email "one@test.com" is registered to an existing account
+    When I login with email "one@test.com" and password "one"
+    And the vehicle owner account "password" field is currently "one"
+    And I update the vehicle owner account "password" field to "two"
+    Then the vehicle owner account "password" field is currently "two"
+
+  Scenario: [PASS] A registered vehicle owner can remove their account
+    Given I am connected to the WoF app database
+    And the email "two@test.com" is registered to an existing account
+    When I login with email "two@test.com" and password "two"
+    And I remove the registered vehicle owner account
+    Then the owner with email "two@test.com" must not be in the database
+
+  Scenario: [PASS] A vehicle owner can register a new account with an email from a removed account
+    Given I am connected to the WoF app database
+    And the email "four@test.com" is registered to an existing account
+    And I am logged in to my account with email "four@test.com" and password "four"
+    When I remove the registered vehicle owner account
+    And the owner with email "four@test.com" must not be in the database
+    And I register a WoF app account given forename "New", surname "Dummy", email "four@test.com" and password "four"
+    Then the owner must be in the database
+    And a message "four@test.com successfully registered to the WoF app" must be displayed on the screen
+
+
+Feature: Vehicle Registration Management
+
+  Scenario: [PASS] Successfully register a new vehicle to an owner's WoF app account
+    Given I am connected to the WoF app database
+    And I am logged in to my account with email "one@test.com" and password "one"
+    And the vehicle with plate "NEW123" is not in the database
+    When I register a vehicle with plate "NEW123", make "Toyota", model "Corolla", manufacture date "2010-01-01", address one "A", address two "Home", type "MA", and fuel type "petrol"
+    Then the vehicle with plate "NEW123" is now in the database
+    And a message "NEW123 successfully registered to one@test.com" is displayed on the screen
+
+  Scenario: [PASS] Unsuccessfully register an existing vehicle registration to an owner's WoF app account
+    Given I am connected to the WoF app database
+    And I am logged in to my account with email "one@test.com" and password "one"
+    And the vehicle with plate "ABC123" is in the database
+    When I register a vehicle with plate "ABC123", make "FORD", model "MODEL T", manufacture date "1970-01-01", address one "MICHIGAN", address two "USA", type "MA", and fuel type "OTHER"
+    And a message "ABC123 is already registered to an account" is displayed on the screen
+
+  Scenario: [PASS] Unsuccessfully register a new vehicle to an owner's WoF app account
+    Given I am connected to the WoF app database
+    And I am logged in to my account with email "one@test.com" and password "one"
+    When I register a vehicle with plate "", make "Toyota", model "Corolla", manufacture date "2010-01-01", address one "A", address two "Home", type "MA", and fuel type "petrol"
+    Then the vehicle with plate "" is now not in the database
+
+  Scenario: [PASS] Unsuccessfully register a new vehicle to an owner's WoF app account
+    Given I am connected to the WoF app database
+    And I am logged in to my account with email "one@test.com" and password "one"
+    When I register a vehicle with plate "NEW456", make "", model "Corolla", manufacture date "2010-01-01", address one "A", address two "Home", type "MA", and fuel type "petrol"
+    Then the vehicle with plate "NEW456" is now not in the database
+
+  Scenario: [PASS] Unsuccessfully register a new vehicle to an owner's WoF app account
+    Given I am connected to the WoF app database
+    And I am logged in to my account with email "one@test.com" and password "one"
+    When I register a vehicle with plate "NEW456", make "Toyota", model "", manufacture date "2010-01-01", address one "A", address two "Home", type "MA", and fuel type "petrol"
+    Then the vehicle with plate "NEW456" is now not in the database
+
+  Scenario: [PASS] Unsuccessfully register a new vehicle to an owner's WoF app account
+    Given I am connected to the WoF app database
+    And I am logged in to my account with email "one@test.com" and password "one"
+    When I register a vehicle with plate "NEW456", make "Toyota", model "Corolla", manufacture date "", address one "A", address two "Home", type "MA", and fuel type "petrol"
+    Then the vehicle with plate "NEW456" is now not in the database
+
+  Scenario: [PASS] Unsuccessfully register a new vehicle to an owner's WoF app account
+    Given I am connected to the WoF app database
+    And I am logged in to my account with email "one@test.com" and password "one"
+    When I register a vehicle with plate "NEW456", make "Toyota", model "Corolla", manufacture date "2010-01-01", address one "", address two "Home", type "MA", and fuel type "petrol"
+    Then the vehicle with plate "NEW456" is now not in the database
+
+  Scenario: [PASS] Unsuccessfully register a new vehicle to an owner's WoF app account
+    Given I am connected to the WoF app database
+    And I am logged in to my account with email "one@test.com" and password "one"
+    When I register a vehicle with plate "NEW456", make "Toyota", model "Corolla", manufacture date "2010-01-01", address one "A", address two "", type "MA", and fuel type "petrol"
+    Then the vehicle with plate "NEW456" is now not in the database
+
+  Scenario: [PASS] Successfully list the information for an existing vehicle registration to an owner's WoF app account
+    Given I am connected to the WoF app database
+    And I am logged in to my account with email "one@test.com" and password "one"
+    And the vehicle with plate "ABC123" is in the database
+    When I list the information for vehicle "ABC123"
+    Then a message containing "ABC123", "FORD", "MODEL T", "1970-01-01", "MICHIGAN", "USA", "MA", "OTHER" is displayed on the screen
+
+  Scenario: [PASS] Successfully edit/update an existing vehicle registration make field to an owner's WoF app account
+    Given I am connected to the WoF app database
+    And I am logged in to my account with email "one@test.com" and password "one"
+    And the vehicle with plate "ABC123" is in the database
+    And the vehicle "ABC123" field "make" has existing value "FORD" in the database
+    When I update/edit vehicle "ABC123" field "make" to the new value "Honda"
+    Then the vehicle "ABC123" field "make" will have value "HONDA" in the database
+
+  Scenario: [PASS] Successfully edit/update an existing vehicle registration model field to an owner's WoF app account
+    Given I am connected to the WoF app database
+    And I am logged in to my account with email "one@test.com" and password "one"
+    And the vehicle with plate "ABC123" is in the database
+    And the vehicle "ABC123" field "model" has existing value "MODEL T" in the database
+    When I update/edit vehicle "ABC123" field "model" to the new value "Civic"
+    Then the vehicle "ABC123" field "model" will have value "CIVIC" in the database
+
+  Scenario: [PASS] Successfully edit/update an existing vehicle registration manufacture date field to an owner's WoF app account
+    Given I am connected to the WoF app database
+    And I am logged in to my account with email "one@test.com" and password "one"
+    And the vehicle with plate "ABC123" is in the database
+    And the vehicle "ABC123" field "manufacture_date" has existing value "0" in the database
+    When I update/edit vehicle "ABC123" field "manufacture-date" to the new value "2000-12-12"
+    Then the vehicle "ABC123" field "manufacture_date" will have value "2000-12-12" in the database
+
+  Scenario: [PASS] Successfully edit/update an existing vehicle registration address one field to an owner's WoF app account
+    Given I am connected to the WoF app database
+    And I am logged in to my account with email "one@test.com" and password "one"
+    And the vehicle with plate "ABC123" is in the database
+    And the vehicle "ABC123" field "address_one" has existing value "MICHIGAN" in the database
+    When I update/edit vehicle "ABC123" field "address-one" to the new value "Different"
+    Then the vehicle "ABC123" field "address_one" will have value "DIFFERENT" in the database
+
+  Scenario: [PASS] Successfully edit/update an existing vehicle registration address two field to an owner's WoF app account
+    Given I am connected to the WoF app database
+    And I am logged in to my account with email "one@test.com" and password "one"
+    And the vehicle with plate "ABC123" is in the database
+    And the vehicle "ABC123" field "address_two" has existing value "USA" in the database
+    When I update/edit vehicle "ABC123" field "address-two" to the new value "Place"
+    Then the vehicle "ABC123" field "address_two" will have value "PLACE" in the database
+
+  Scenario: [PASS] Successfully edit/update an existing vehicle registration vehicle type field to an owner's WoF app account
+    Given I am connected to the WoF app database
+    And I am logged in to my account with email "one@test.com" and password "one"
+    And the vehicle with plate "ABC123" is in the database
+    And the vehicle "ABC123" field "vehicle_type" has existing value "MA" in the database
+    When I update/edit vehicle "ABC123" field "type" to the new value "O"
+    Then the vehicle "ABC123" field "vehicle_type" will have value "O" in the database
+
+  Scenario: [PASS] Successfully edit/update an existing vehicle registration fuel type field to an owner's WoF app account
+    Given I am connected to the WoF app database
+    And I am logged in to my account with email "one@test.com" and password "one"
+    And the vehicle with plate "ABC123" is in the database
+    And the vehicle "ABC123" field "fuel_type" has existing value "OTHER" in the database
+    When I update/edit vehicle "ABC123" field "fuel" to the new value "petrol"
+    Then the vehicle "ABC123" field "fuel_type" will have value "PETROL" in the database
+
+  Scenario: [PASS] Unsuccessfully edit/update an existing vehicle registration plate field to an owner's WoF app account
+    Given I am connected to the WoF app database
+    And I am logged in to my account with email "one@test.com" and password "one"
+    And the vehicle with plate "ABC123" is in the database
+    And the vehicle "ABC123" field "plate" has existing value "ABC123" in the database
+    When I update/edit vehicle "ABC123" field "plate" to the new value "NEW789"
+    Then the vehicle "ABC123" field "plate" will have value "ABC123" in the database
+
+  Scenario: [PASS] Successfully remove an existing vehicle registration to an owner's WoF app account
+    Given I am connected to the WoF app database
+    And I am logged in to my account with email "one@test.com" and password "one"
+    And the vehicle with plate "ABC123" is in the database
+    When I remove the vehicle "ABC123"
+    Then the vehicle with plate "ABC123" is now not in the database
+
+  Scenario: [PASS] Successfully register a vehicle to an owner's WoF app account wth a plate from a removed vehicle
+    Given I am connected to the WoF app database
+    And I am logged in to my account with email "four@test.com" and password "four"
+    And the vehicle with plate "NEW123" is not in the database
+    When I register a vehicle with plate "NEW123", make "Toyota", model "Corolla", manufacture date "2010-01-01", address one "A", address two "Home", type "MA", and fuel type "petrol"
+    Then the vehicle with plate "NEW123" is now in the database
+    And a message "NEW123 successfully registered to four@test.com" is displayed on the screen
+
+  Scenario: [PASS] Successfully remove existing vehicle registration(s) when the owner's WoF app account is removed
+    Given I am connected to the WoF app database
+    And I am logged in to my account with email "one@test.com" and password "one"
+    And the vehicle with plate "ABC123" is in the database
+    When I remove the registered vehicle owner account
+    Then the owner with email "one@test.com" must not be in the database
+    And the vehicle with plate "ABC123" is now not in the database
+```
+
+</details>
